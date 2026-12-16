@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo cupons de parceiros · Midea</title>
+<meta name="claude:search" content="Demonstração interativa de um projeto de cupons de desconto para colaboradores de empresas parceiras, entregues pelo WhatsApp. Um celular simulado mostra quatro formas de entrada (QR code, landing page, comunicado interno e mensagem ativa) e a conversa com o bot até o vendedor. Inclui comparação dos canais, escopo a validar, fases do piloto e métricas, em estilo de ficha técnica azul cobalto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light!important;--bg:#ffffff;--ink:#111318;--soft:#4a5163;--line:#d9dff0;--pale:#f2f6ff;--cob:#2f6fe8;--cob2:#2563eb;--tint:#eaf2ff;--tint2:#f4f8ff;--acc:#ff7a1a;--wa:#075e54;--wabg:#efe7de;--win:#ffffff;--wout:#d9fdd3;--wink:#111b21}
+:root,:root[data-theme],body{color-scheme:light!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff!important;color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:19px}
+p{margin:0}.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:64px 0;border-top:1px solid var(--line);scroll-margin-top:64px}
+html{scroll-behavior:smooth}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+.lede{color:var(--soft);max-width:68ch;margin-top:10px}
+.scroll{overflow-x:auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-weight:600}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.strip{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.logos{display:inline-flex;align-items:center;gap:10px}.logos img{height:20px;width:auto;display:block}.logos .x{color:var(--soft);font-size:13px}
+.logos .mi{height:20px}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;padding-block:12px;font-size:14px}
+.strip .ttl{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap}.strip b{color:var(--cob2);font-family:'Space Grotesk',Arial,sans-serif;font-size:16px}
+.nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 0}
+.nav a.on{background:var(--cob);color:#fff;border-color:var(--cob)}
+.nav a{transition:background .2s,color .2s;color:var(--cob2);text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border:1px solid var(--line);border-radius:999px;flex:none}
+@media(min-width:900px){.navbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}}
+</style>
+<div class="strip"><div class="wrap"><span class="ttl"><span class="logos"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHQAAAAsCAMAAACDmWyPAAAAYFBMVEUBAQEZaPAGBgb5+vljY2NXV1dkZGQhISGkpKRVkPWdnZ1om/JiqfpoaGiOjo7Lz9UABP9snPGPs/J3d/8VZeUtdfA5g/2otfqj1vkfHx+LsfOQkJC4z/YzmeV///8AAH+A8eCFAAAAIHRSTlMA/vwQEO2fkw/qW6gGY5VPAWZiAgRw/hkXcJzNcAUCApj4V8wAAAOESURBVHjatZiLlqMgDECRICA+au1zprO7//+XG14CaoW2Z3JOO2ONuQSSECTESqe/4Od4ubRt07TkcpwO+qfzifyW/EXgrW2qpgpyxcsjIPaXmOjm1FyrDWlaICN4PZAMRa4NsPSGdJ89ORFoq2dynbRCIpCxx6Lv534emmpH0NmTZcmDUuqwYgIBfSPckbzmapd5yzBxjqEDM/S+pig1LOZOksHf0Gqg9AVV8NxXHGaGib6Su4EyugllhNMAJUCt7KxCt7Oes0w61sqgjAwOOjxfVrjnmXaCX4U+dmKpwNHqesMJLoNKomoLVTueViXSwphAgaFBTE3YWFMCVnxyWR1mvpzGdC2BNiSBsiRnl9B1Oi9j6lLkaYVBHkGxNnEUJQ1/CZ2HZJNG6h/kgPqDAjuApoiJdekeQXsXK5SDsZlC7ZVA+z59gTv9mhuNMmh1JF2AehP6Qunl2oVScgj6epjF0As5z9AHjQVynlJI9Dnqvw5dCpAMtE71B/ImVAgu/P8qB7UPiGiUb0GVSUJnUkAWau6AD7/+LagrSN6mzEH9DeUuy6P3zwzlPh2dkVwgUZOp+HFhX7+RMpSZmoapDz4yMoEEvly6CS6sSNefpDj4gu+nax/6NW/2LmHJsbAMjqc11BnlGSiHJfRQvVHwU095oadshpYt6jf8m6FU2kIOvjF5ZKBi9tRFHhlLNvGqw/5thvaL2erzgcRsy+YDqaAv0+3KObQrbn6Zt059h1K7PXuVMj1243pfAB9455cbszkyhnkMB2fsWUWyTTAIP4ZTgasNnCCGYmpiZeA01Iq5wAout2ov9t7SN2zUnMymHPRmDnU7u0y8w6rNgp/sbeZYkZngb3us8NBBJDZ6vVpsD7pAm9iHcX9ZW3uqmKEqcWAAGRW4CPoV8rSPmbYQ64Rrd7tPIHHpZPG0KdcQggpBUy/zNBpSLX3fhk3t1GTObMZTriMFO1pQAu3VgkNoL0ENLpCU/iuCp0LvL/hATYWK29czge9muxSNp41Dl+2o14fShd7sc3iApYdxmNpmzVz1zIyEczaLudKVnajvDVC2OTTQDkH3Q1qUUBSenkekZDJ3JE88Rf0NW9CNJDlqNMfofcM7kkCfykhu9677Y/fY5m5f9Pw21C3v0da+T5kvQq+GefuUCY9aC8+8aZk9bT/3Uxcdd1KFgtdnd/3O6lM/d+Q/RiwoygblOUcAAAAASUVORK5CYII=" alt="Blip"><span class="x" aria-hidden="true">×</span><img class="mi" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAG4AAAAsCAMAAACzFX2uAAAAYFBMVEUAp+UAYOIAj9QAqLoAkdcAjtMAAH8AaacA/wAAzOUAAAAAkNUAldQAkNQAf/4A//8AkNQAkNQAktUAi9AAkNQAf7wAkdQAqf0AAP8Af9QAjtQAf38AmPIAVaoAqqoAjtPRBbhHAAAAIHRSTlMGBJsF7XACBgEFAPQN0QIBrm8tEY8FTwMBBysCCAMDSlPDqDwAAAaGSURBVHjarViLkqO4DjUkmZkVwk/84pX//8srydCddHJrZ6tCdXUAg490JB3LKJADs9myyvDHp34cBz5G6+4IUBV0Gj51KPl/0QssF8A0NajzsM4bwPppOLhcTFxne6BcvwHHKQAa9Vk4RAV+evRrHE8/x0Tjvz4LFyF9TW9dmgMizsn1cpMcLJ+C27RetvVEG+3d8+1z+iDRtAioUH/EO+KRfDtSI2UAvWvDiEZvdCUkW/I2mA/gKcwxH2ijixTFp0kzGWPudpigLt0HEkZdaE5/5WScMJZ9jU/D2jB+mAYHSn2EzLUEyckeQXe1217gdp3BjV7HT8AtplE5ZVy3Dh/HygJFgyGnq3YWd3bPFNAH3RLZ/wpXAbm6pwr7zzETS8bYxbwQ5S6BxhV0gbVqjBlLfbTN1Pg3qat2cW7kQn9zrHXVoe6wYJgxY93AkFk5hLiuT6R3GAP+TWZCT3AJYjUvg8QmQ+ZFQ/ytgkh5FBJ2CE9U6l/n0/+WKoHq+EYCfXkZM7kasaFiDYbiaCBrDOfoD/O6v8tM4nL0i4nqlXozT9ZOfoG8IyRrrUMWvNVNEwnbY9kHN9nb35AJbhicIVONeTvGo0prBMfrhAfOEsqtq4cNBXCLmdRhHK6jhwcDKp7oejNfZCiYeBLzzhRkuCtVeIA9wG2QGIeglRXgTe+5aesfhhvGIHAk7lHHovVpP3misNKjuhM4q96ikZRO7FFPHulweApBlWiZf6qhLRttdMX1t8ChwJVNZ5YEE9uyXIwpkWp6MftOmWmvDt7n1AKy3lrUlxNuKmuA6L2fcUOkGChVtKLzbziSASNqe6wqpYvxKDn6ZywxtL1DM5K0QtKuscFZ4uqX/sOTion0YnehnPyGYwqNXilwpiUftwIasfJtIrMfZsivUFxbc1soOD/WBjeG3OnVWdvPunAJ+jRxxqYGl7kcvJv63jlKHLVAjBr8jRPcJapszj588a50FN9LQ5B0RNOIHWeIKKeoc1DoHvuNQAUDs/tqOi6rYcUjU1rzQ2VEcCOaN2JPcdFH95KYIeyP8yBw7HIIdniGI0+aVRKFpAzXK/dXk7R4E8F5IsG8gztCx+lIdTCPx3kV2SM3EcSc6e7vMhnPs9p2Z76zdTMEQ++xOAC3eeOsMk7vys5QKqSz24SszouJiBXvSMsktE7ywbfY1Ts/ImLPWjBFbrkclRQBeH5YhcU9qcHXuqrFCYHLSyVP2jnUVeDI4kmuSXFWjXJLm0azHEmibtBrKgo/65VC6FSC2b8WgorANAzWSlC6f4jYxlgwZ+wyj7myFPo7VEV+XDvYmDs3XvPEoZRwEty9vnYhhgwV453kWWBbxxY9JLHpW6rIBMzMctadH54PZ+p3Aytw86T0yzqsf2l5dYwSslSIrElWfa6KMzN5ntsT3Nx61a8jrb9nafHSPYn1qvY3iD9FLP+WaFDat3TgQKSWiA7+EbgZVslt/QjXfgz1PxoP2XVnNJGK70bU0tVPuC3KAuAuEFp9jsNYD9U8yKTpbFO1ZVn0AxzZRZs01CoHj2L1lC/Ug/AYeQeW8GKBQ1J3UrpFipP2Bp08NNhpuNJe795SM2Yh0wj8eJe3hHlchAByvGOJDJP1KHAQqdUIV4ZbKQOZGQxHADPzcG+ag3FrwnHtsWtwY9jCUQhNBvpEe5cjaYuk0+gIxicK9ypSICYZLk0ic9OJ2TVHj8lpU53ss1QplxYweqCsTVjo0U7KXGN1T2nIJF3ux9bmeqaV9Hk99RaSWLRH0Fsvm7i27aHFmF4ZE1YKaNHldrxYo6lNCQVumElp4AtPJvO09sJ9/IY3tPyGR5ucwnBR3LWTlFFXUQr6yfaJAthRB4vH3oiqi3swO7AhFBTabBIf1GJ7LuHRJm/HkZZh3M1lTjw82pvn9Fz37Hu+nhI9kohMFUzlXEu8JO5h9vQb9Uo7I7WCYuNuOhiz7oUi4kPYIgV61gs9QSsJzvwCBj97kreoWaBonBpu0mfapbVLTysY0oOqLaYoKeXmoyeidkuW2NlxmNIf8/8auaWVkH7qTttVPqtraW+X781yjLVpjXVkQhe500PvJCI2mbqfy4SWnsEsy5cBi5be5PEWLydPbSRfF/pvDrhKZTJP50cA0Z/z6wrHtCjz0U8BpnBd+h9fVRhsZiHKET4LtxlqCyVW49dHFfoEQWB1WT/+GYfDaFZec8vsE3VS080lH5lG6uZw+Rjc/wBWLO97S74mAQAAAABJRU5ErkJggg==" alt="Midea"></span><b>Lojas próprias Midea Carrier</b></span><span>Demo e validação de escopo · quarta, 16/12, 9h</span></div></div>
+<div class="navbar"><div class="wrap nav scroll">
+<a href="#demo">Introdução</a><a href="#jornada">Portas de entrada</a><a href="#fluxo">Fluxo proposto</a><a href="#simulacao">Simulação</a><a href="#teste-ao-vivo">Teste ao vivo</a><a href="#canais">Canais</a><a href="#metricas">Potencial e métricas</a><a href="#escopo">Escopo</a><a href="#proximos">Próximos passos</a>
+</div></div>
+
+<style>
+.hero{padding:40px 0 56px;border-top:0}
+.hero h1{font-size:clamp(32px,4.6vw,52px);max-width:22ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px;align-items:start;margin-top:28px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:28px}
+.icard{background:var(--tint2);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.icard .k,.agenda .k{font-size:13px;font-weight:700;color:var(--cob2);letter-spacing:.02em}
+.icard h3{font-size:20px}.icard p{color:var(--soft);font-size:15px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;margin-top:28px;align-items:start}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.grid2 .facts{margin-top:0}
+.agenda{border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.agenda ol{margin:10px 0 0;padding:0;list-style:none;counter-reset:a;display:grid;gap:4px}
+.agenda li{counter-increment:a}
+.agenda a{display:flex;gap:12px;align-items:center;padding:8px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600}
+.agenda a::before{content:counter(a);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--cob2);font-size:13px;flex:none}
+.agenda a:hover{background:var(--tint2)}
+.facts{display:grid;gap:0;margin-top:22px;border-top:2px solid var(--ink)}
+.facts div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-weight:700;color:var(--cob2)}.facts dd{margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px;font-weight:600}
+.tabs button[aria-selected=true]{background:var(--cob);color:#fff;border-color:var(--cob)}
+.explorer{margin-top:16px;max-width:820px}
+.gain{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:28px}
+.gcol{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--tint2)}
+.gcol.mi{background:#f1f9ff;border-color:#bfe2f6}
+.gcol .k{font-size:13px;font-weight:700;color:var(--cob2)}
+.gcol ul{margin:10px 0 0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.sim{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;margin-top:18px;align-items:start}
+@media(max-width:620px){.sim{grid-template-columns:minmax(0,1fr)}}
+.phone{background:#111318;border-radius:40px;padding:12px;box-shadow:0 18px 40px #0003;max-width:340px;width:100%;margin-inline:auto}
+.screen{border-radius:30px;overflow:hidden;height:min(560px,calc(100vh - 220px));min-height:440px;display:flex;flex-direction:column;background:var(--wabg)}
+.wtop{background:var(--wa);color:#fff;padding:14px 16px;display:flex;gap:10px;align-items:center}
+.ava{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--cob);display:grid;place-items:center;font-weight:800;font-family:'Space Grotesk'}
+.wtop small{display:block;opacity:.8;font-size:12px}
+.chat{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:85%;padding:8px 11px;border-radius:10px;font-size:14px;line-height:1.4;color:var(--wink);background:var(--win);align-self:flex-start;animation:pop .25s ease}
+.m.o{background:var(--wout);align-self:flex-end}
+.m.s{align-self:center;background:#fff3c4;color:#5b4500;font-size:13px;text-align:center}
+.m.v{border-left:3px solid var(--acc)}
+.m .who{display:block;font-size:12px;font-weight:700;color:var(--acc)}
+.btns{display:flex;flex-direction:column;gap:6px;align-self:flex-start;width:85%}
+.btns span{background:var(--win);color:#0a7cff;text-align:center;font-size:14px;font-weight:600;padding:8px;border-radius:10px}
+.tpl{font-size:11px;text-transform:none;opacity:.7;display:block;margin-bottom:4px}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.entry{flex:1;overflow-y:auto;background:var(--bg);color:var(--ink);padding:18px;display:flex;flex-direction:column;gap:12px;font-size:14px}
+.entry .bar{background:var(--pale);border-radius:10px;padding:8px 12px;font-size:12px;color:var(--soft)}
+.cta{background:#25d366;color:#04310f;border-radius:10px;padding:12px;text-align:center;font-weight:700;display:block;text-decoration:none}
+.poster{background:var(--tint);color:var(--ink);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.poster h3{font-size:22px}.qr{background:#fff;padding:10px;border-radius:10px;width:170px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.ctrl button{min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
+.ctrl button.pri{background:var(--cob);color:#fff;border-color:var(--cob)}
+.dots{display:flex;gap:5px;margin-left:auto}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--cob2)}
+.behind{background:var(--pale);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.behind .k{font-size:13px;font-weight:700;color:var(--cob2)}
+.behind h3{font-size:22px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.note{font-size:13px;color:var(--soft)}
+</style>
+<section class="hero" id="demo"><div class="wrap">
+<h1>Cupons de parceiros no WhatsApp: novas vendas para as lojas próprias</h1>
+<p class="lede">Uma proposta da Blip para transformar o benefício das empresas parceiras, começando pela Localiza, em conversas e vendas no número oficial da Midea, reaproveitando o fluxo que já está em produção.</p>
+<style>
+.live{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;margin-top:24px;background:var(--tint);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:22px;scroll-margin-top:80px}
+@media(max-width:620px){.live{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.live ol{text-align:left}}
+.live img{width:180px;height:180px;background:#fff;border-radius:12px;padding:8px;image-rendering:pixelated}
+.live .k{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--cob2)}
+.live h2{font-size:clamp(22px,2.6vw,30px);margin:4px 0 8px;color:var(--ink)}
+.live ol{margin:8px 0 14px;padding-left:20px}
+.live a.go{display:inline-flex;align-items:center;background:#25d366;color:#04310f;font-weight:700;border-radius:999px;padding:12px 20px;text-decoration:none;min-height:44px}
+.live .msg{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:1px 8px}
+.live small{display:block;margin-top:10px;color:var(--soft);font-size:13px}
+</style>
+<div class="intro">
+<div class="icard"><span class="k">Contexto</span><h3>Parceiros como canal de venda</h3><p>A Midea quer usar empresas parceiras para levar um benefício exclusivo aos colaboradores delas e converter esse interesse em vendas nas lojas próprias.</p></div>
+<div class="icard"><span class="k">Proposta</span><h3>Cupom de parceiro no WhatsApp</h3><p>QR codes, links e comunicados abrem uma conversa no número oficial da Midea, que apresenta o benefício, entrega o cupom e direciona o cliente ao vendedor da loja.</p></div>
+<div class="icard"><span class="k">Como a Blip apoia</span><h3>Da ação ao resultado</h3><p>A Blip estrutura as ações, adapta o fluxo atual com o parceiro de desenvolvimento e mede cada canal, para potencializar o uso do WhatsApp como canal de vendas.</p></div>
+</div>
+<div class="grid2">
+<dl class="facts">
+<div><dt>Pedido</dt><dd>Usar empresas parceiras para divulgar QR codes e links com cupons no WhatsApp, com foco em venda.</dd></div>
+<div><dt>Piloto</dt><dd>Localiza, ar-condicionado, nas lojas próprias.</dd></div>
+<div><dt>Lançamento</dt><dd>Proposta inicial: fluxo no ar em 28/12, sujeita às validações da Midea e do parceiro.</dd></div>
+<div><dt>Depois</dt><dd>Leitura dos resultados e expansão para farmácias e outros parceiros.</dd></div>
+</dl>
+<nav class="agenda" aria-label="Roteiro da reunião"><span class="k">Roteiro da reunião</span><ol>
+<li><a href="#jornada">Portas de entrada</a></li><li><a href="#fluxo">Fluxo proposto</a></li><li><a href="#simulacao">Simulação da conversa</a></li><li><a href="#teste-ao-vivo">Teste ao vivo</a></li><li><a href="#canais">Canais lado a lado</a></li><li><a href="#metricas">Potencial e medição</a></li><li><a href="#escopo">Escopo a validar</a></li><li><a href="#proximos">Próximos passos</a></li></ol></nav>
+</div>
+<p class="note" style="margin-top:14px">Nomes, valores e o cupom LOCALIZA10 são exemplos para a demonstração.</p>
+</div></section>
+
+<style>
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto repeat(4,minmax(0,1fr));gap:12px;align-items:stretch;margin-top:28px}
+@media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr)}.flow .arr{transform:rotate(90deg);justify-self:center}}
+.ins{display:grid;gap:8px}.ins span{border:2px solid var(--cob2);border-radius:10px;padding:10px 12px;font-weight:600;font-size:14px}
+.arr{align-self:center;font-size:28px;color:var(--cob2);font-weight:700}
+.st{background:var(--pale);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.st b{font-family:'Space Grotesk',Arial,sans-serif;font-size:18px}.st p{font-size:14px;color:var(--soft)}
+.st.hot{background:var(--tint);box-shadow:inset 0 0 0 2px var(--cob)}.st.hot b{color:var(--cob2)}
+</style>
+<section id="jornada"><div class="wrap">
+<h2>Portas de entrada: quatro formas de iniciar, uma jornada única</h2>
+<p class="lede">A ação pode ser operacionalizada por diferentes canais. Cada um abre a conversa com uma mensagem pronta própria; o bot reconhece a origem, registra as tags e conduz todos pela mesma jornada até o vendedor.</p>
+<div class="flow">
+<div class="ins"><span>QR code</span><span>Landing page</span><span>Comunicado do parceiro</span><span>Mensagem ativa</span></div>
+<div class="arr" aria-hidden="true">→</div>
+<div class="st"><b>1 · Identifica</b><p>Mensagem pronta revela parceiro e canal; tags de origem aplicadas.</p></div>
+<div class="st"><b>2 · Apresenta</b><p>Benefício, regras e o cupom do parceiro, já no WhatsApp.</p></div>
+<div class="st"><b>3 · Qualifica</b><p>Nome, loja mais próxima e produto de interesse; quem só quer o cupom recebe o código e o link do site.</p></div>
+<div class="st hot"><b>4 · Vende</b><p>Atendimento na fila de vendas da loja certa, com o contexto da conversa e a origem registrada.</p></div>
+</div>
+<div class="gain">
+<div class="gcol"><span class="k">O que o parceiro ganha</span><ul><li><b>Benefício novo para os colaboradores</b>, sem custo para a empresa parceira.</li><li><b>Sem compartilhar a base de contatos:</b> o colaborador inicia a conversa, o que simplifica a LGPD.</li><li><b>Material pronto para divulgar:</b> QR code, link e textos preparados pela Midea com apoio da Blip.</li><li><b>Acompanhamento simples:</b> número de resgates do benefício pelos colaboradores.</li></ul></div>
+<div class="gcol mi"><span class="k">O que a Midea ganha</span><ul><li><b>Novo canal de aquisição</b> com público qualificado e intenção de compra.</li><li><b>Vendas atribuídas por parceiro e canal</b>, para saber o que funciona.</li><li><b>Modelo replicável:</b> novos parceiros entram só com cadastro e material, sem novo desenvolvimento.</li><li><b>Reaproveitamento do fluxo atual</b>, com ajustes pontuais.</li></ul></div>
+</div>
+<h3 style="margin-top:40px">Como cada canal chega ao cliente</h3>
+<p class="note" style="margin-top:6px">Selecione um canal e avance para ver a primeira mensagem que chega à Midea.</p>
+<div class="explorer"><div class="tabs" role="tablist" id="tabs"></div>
+<div class="sim">
+<div class="phone"><div class="screen" id="screen"></div></div>
+<div class="behind" aria-live="polite">
+<p class="k" id="bk">Por trás da conversa</p>
+<h3 id="bt"></h3>
+<p id="bd"></p>
+<div class="chips" id="bc"></div>
+</div>
+</div>
+<div class="ctrl">
+<button id="prev">Anterior</button><button class="pri" id="next">Próximo</button><button id="reset">Recomeçar</button>
+<div class="dots" id="dots"></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.reuse{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:26px}
+.rk{border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:4px;border:1px solid var(--line)}
+.rk b{font-family:'Space Grotesk',Arial,sans-serif;font-size:40px;line-height:1}
+.rk span{font-weight:700}.rk small{color:var(--soft);font-size:13.5px}
+.rk.ok{background:#effaf3}.rk.ok b{color:#0f6b35}.rk.aj{background:#fff7ee}.rk.aj b{color:#a14a00}.rk.nv{background:#eef2ff}.rk.nv b{color:#1240e0}
+.rail{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,138px),1fr));gap:8px;counter-reset:r}
+.rail li{counter-increment:r;display:flex;flex-direction:column;gap:2px;padding:10px 14px 10px 12px;border-radius:12px;border:1px solid var(--line);position:relative;font-size:14px}
+.rail li b::before{content:counter(r) " · ";color:var(--soft);font-weight:600}
+.rail li span{font-size:11.5px;font-weight:700}
+.rail li.ok{border-color:#9fdcb7}.rail li.ok span{color:#0f6b35}.rail li.aj{border-color:#f5c08f;background:#fffaf4}.rail li.aj span{color:#a14a00}.rail li.nv{border-color:#a9bcff;background:#f4f7ff}.rail li.nv span{color:#1240e0}
+.fl-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:24px}
+@media(max-width:900px){.fl-top{grid-template-columns:minmax(0,1fr)}}
+.ent{border:1px solid var(--line);border-radius:16px;padding:18px}
+.ent h3{margin-bottom:10px}
+.ent ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.ent li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:10px 12px;border-radius:12px;background:var(--pale);font-size:14px}
+.ent li b{font-size:15px}.ent li small{grid-column:1/-1;color:var(--soft)}
+.ent li.hit{background:var(--tint);box-shadow:inset 0 0 0 2px var(--cob)}
+.bd{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;letter-spacing:.02em}
+.bd.ok{background:#dcf5e5;color:#0f6b35}
+.bd.aj{background:#fff0e2;color:#a14a00}
+.bd.nv{background:#e3e9ff;color:#1240e0}
+
+.ctl{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;align-items:flex-end}
+.ctl .g{display:flex;flex-direction:column;gap:6px}.ctl .g>span{font-size:13px;font-weight:700;color:var(--soft)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:var(--bg);color:var(--ink);padding:10px 14px;min-height:44px;font-weight:600;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}.seg button[aria-pressed=true]{background:var(--cob);color:#fff}
+.path{margin-top:18px;display:grid;gap:0;position:relative}
+.stp{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;position:relative;padding-bottom:14px}
+.stp::before{content:"";position:absolute;left:21px;top:40px;bottom:0;width:2px;background:var(--line)}
+.stp:last-child::before{display:none}
+.stp .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-family:'Space Grotesk',Arial,sans-serif;background:var(--pale);color:var(--cob2);border:2px solid var(--cob2);position:relative;z-index:1}
+.stp.night .n{background:#1b2550;color:#ffd27a;border-color:#ffd27a}
+.stp .c{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;animation:pop .25s ease}
+.stp .h{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.stp .h b{font-size:16px}
+.stp .blk{font-size:12.5px;color:var(--soft)}
+.tech{display:none!important}
+body.showtech .tech{display:block!important;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px!important;color:#3d4a63!important;background:#f3f5fa;border:1px dashed #c4cce0;border-radius:8px;padding:6px 8px;margin-top:4px}
+body.showtech .tags.tech{display:flex!important}
+.techbtn{border:1px dashed var(--soft);background:var(--bg);color:var(--soft);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;margin-left:6px}
+.techbtn[aria-pressed=true]{border-style:solid;border-color:#3d4a63;color:#fff;background:#3d4a63}
+.stp .say{font-size:14px;background:var(--wabg);color:var(--wink);border-radius:10px;padding:8px 10px}
+.stp .say i{font-style:normal;display:inline-block;background:var(--win);border-radius:8px;padding:4px 8px;margin:2px 4px 2px 0}
+.leg{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;font-size:13px;color:var(--soft);align-items:center}
+.cmpx{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.box2{border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.box2.now{border:1px dashed var(--line)}.box2.sug{background:var(--pale)}
+.box2 ul{margin:0;padding-left:18px;font-size:15px}
+.box2 .k{font-size:13px;font-weight:700;color:var(--cob2)}
+.fsim{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;margin-top:18px;align-items:start}
+@media(max-width:900px){.fsim{grid-template-columns:minmax(0,1fr)}.fsim .ph-col{order:-1;position:static}.wph{height:560px;margin:0 auto}}
+.fsim .path{margin-top:0}
+.stp{cursor:pointer}
+.stp .c{transition:opacity .3s,box-shadow .3s,border-color .3s}
+.stp.fut .c{opacity:.45}.stp.fut .n{opacity:.5}
+.stp.on .c{border-color:var(--cob);box-shadow:0 0 0 2px var(--cob)}
+.stp.on .n{background:var(--cob);color:#fff;border-color:var(--cob)}
+.ph-col{position:sticky;top:76px;display:flex;flex-direction:column;gap:10px}
+.wplay{display:flex;gap:8px;flex-wrap:wrap}
+.wplay button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:40px;font-weight:600;font-size:14px}
+.wplay button.pri{background:var(--cob);border-color:var(--cob);color:#fff}
+.wph{box-sizing:border-box;width:100%;max-width:360px;height:min(640px,calc(100vh - 150px));min-height:480px;border-radius:34px;border:10px solid #111;background:#111;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(10,20,60,.22)}
+.wa-hd{background:#075e54;color:#fff;display:flex;align-items:center;gap:10px;padding:12px 12px 10px}
+.wa-av{width:36px;height:36px;border-radius:50%;background:#fff;color:#075e54;display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}
+.wa-hd b{display:block;font-size:15px;line-height:1.2}.wa-hd small{font-size:12px;opacity:.85}
+.wa-stage{background:#0b3d36;color:#fff;font-size:12px;padding:6px 12px;display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:30px}
+.wa-stage .bd{font-size:10.5px;padding:2px 7px}
+.wa-body{flex:1;overflow-y:auto;background:#efeae2;padding:12px 10px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth}
+.wa-ft{background:#f0f2f5;padding:8px 10px;display:flex;gap:8px;align-items:center}
+.wa-ft span{flex:1;background:#fff;border-radius:20px;padding:9px 14px;color:#8696a0;font-size:14px}
+.wa-ft i{width:38px;height:38px;border-radius:50%;background:#00a884;flex:none;display:grid;place-items:center;color:#fff;font-style:normal}
+.wm{max-width:84%;font-size:13.5px;line-height:1.38;color:#111b21;animation:pop .25s ease}
+.wm .wbb{padding:7px 9px 6px;border-radius:9px;background:#fff;box-shadow:0 1px .5px rgba(11,20,26,.13);white-space:pre-line;word-wrap:break-word}
+.wm.in{align-self:flex-start}.wm.in .wbb{border-top-left-radius:2px}
+.wm.me{align-self:flex-end}.wm.me .wbb{background:#d9fdd3;border-top-right-radius:2px}
+.wm.ag .wbb{border-left:3px solid #ff9f1a}
+.wm .wwho{display:block;font-size:12px;font-weight:700;color:#c2410c;margin-bottom:2px}
+.wm .wtm{display:block;text-align:right;font-size:10.5px;color:#667781;margin-top:2px}
+.wm .wbt{margin-top:3px;display:grid;gap:3px}
+.wm .wbt span{background:#fff;border-radius:8px;text-align:center;color:#027eb5;font-weight:600;font-size:13.5px;padding:8px;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.wm .wbt span.wls{border-top:1px solid #e9edef;border-radius:0 0 9px 9px;margin-top:-3px}
+.wm .wsug{display:inline-block;margin-top:4px;font-size:10.5px;font-weight:700;color:#a14a00;background:#fff0e2;border-radius:6px;padding:1px 6px}
+.stp .sg{margin:2px 0 0;font-size:14px;background:#fff6ec;border-left:3px solid #e07a1f;border-radius:8px;padding:8px 10px}
+.wm .wtpl{display:block;font-size:10.5px;color:#667781;margin-top:3px}
+.wsys{align-self:center;max-width:92%;font-size:11.5px;text-align:center;border-radius:8px;padding:5px 10px;animation:pop .25s ease;background:#e2f1fb;color:#1f4f6e}
+.wsys.nv{background:#e3e9ff;color:#1240e0}.wsys.aj{background:#fff0e2;color:#a14a00}.wsys.ok{background:#dcf5e5;color:#0f6b35}
+.wsys.wst{background:#ffffffcc;color:#54656f;font-weight:600}
+.wtyp{align-self:flex-start;background:#fff;border-radius:9px;padding:9px 12px;display:flex;gap:4px}
+.wtyp i{width:6px;height:6px;border-radius:50%;background:#8696a0;animation:bl 1s infinite}.wtyp i:nth-child(2){animation-delay:.2s}.wtyp i:nth-child(3){animation-delay:.4s}
+@keyframes bl{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.wm,.wsys,.stp .c{animation:none}.wa-body{scroll-behavior:auto}}
+</style>
+<section id="fluxo"><div class="wrap">
+<h2>Fluxo proposto: reaproveitando o que já funciona</h2>
+<p class="lede">Analisamos os fluxos que já estão no ar (saudação, produtos, transbordo, exceções e mensagens ativas). O bot já lê a primeira mensagem para reconhecer de onde a pessoa veio. A proposta é incluir o cupom de parceiro como mais uma dessas entradas e reaproveitar o restante da jornada, com ajustes pontuais onde há ganho de experiência.</p>
+<p style="margin-top:18px"><button class="techbtn" type="button" aria-pressed="false">Ver detalhe técnico</button></p>
+<div class="reuse">
+<div class="rk ok"><b>5</b><span>etapas reaproveitadas sem mudança</span><small>nome, loja pelo DDD, categorias e e-mail, horário e atendimento do vendedor</small></div>
+<div class="rk aj"><b>3</b><span>etapas com ajuste pontual</span><small>leitura da primeira mensagem, política de privacidade e ticket do vendedor</small></div>
+<div class="rk nv"><b>1</b><span>bloco novo no caminho principal</span><small>benefício e cupom, mais o atalho “só quero o cupom”</small></div>
+</div>
+<ol class="rail" aria-label="Caminho principal do fluxo proposto">
+<li class="aj"><b>Primeira mensagem</b><span>ajuste proposto</span></li><li class="aj"><b>Boas-vindas e política</b><span>ajuste proposto</span></li><li class="ok"><b>Nome</b><span>já existe</span></li><li class="ok"><b>Loja pelo DDD</b><span>já existe</span></li><li class="nv"><b>Benefício e cupom</b><span>novo</span></li><li class="ok"><b>Categoria e e-mail</b><span>já existe</span></li><li class="ok"><b>Horário</b><span>já existe</span></li><li class="aj"><b>Fila e vendedor</b><span>ajuste proposto</span></li>
+</ol>
+<div class="fl-top">
+<div class="ent">
+<h3>Como o bot reconhece a origem hoje</h3>
+<ol>
+<li><b>Anúncio Click-to-WhatsApp</b><span class="bd ok">já existe</span><small>Identifica a campanha de origem e direciona para a loja e o cupom da campanha.</small><small class="tech">Por metadata.source_id, aba Campanha (nome, cidade, cupom, fila) → serviço campanhas.</small></li>
+<li><b>Mensagem pronta de vendedor</b><span class="bd ok">já existe</span><small>Leva direto à loja e ao vendedor que divulgou o link, com o cupom dele.</small><small class="tech">Texto == coluna E da aba Fila_Vendedores.</small></li>
+<li><b>Mensagem pronta de produto</b><span class="bd ok">já existe</span><small>Pula o menu e abre direto a categoria do produto.</small><small class="tech">Texto == coluna C da aba Ice_Breakers → arCondicionado, eletrodomesticos ou eletroportateis.</small></li>
+<li><b>Mensagem do site</b><span class="bd ok">já existe</span><small>Mensagem vinda do site abre o atendimento com o produto e o cupom.</small><small class="tech">Texto contém “SKU:” e “Cupom:” → fluxoSite.</small></li>
+<li class="hit"><b>Mensagem de parceiro</b><span class="bd nv">proposta</span><small>Mais uma regra, no mesmo modelo das que já existem: o bot reconhece o parceiro e o cupom pela mensagem pronta.</small><small class="tech">Nova aba Parceiros + checagem no Início igual à de vendedores, com normalização do texto (o rastreador insere caracteres invisíveis).</small></li>
+</ol>
+</div>
+<div class="cmpx">
+<div class="box2 now"><span class="k">Fluxo atual</span><p>“Olá, quero resgatar o meu cupom!” não bate com nenhuma regra e cai na saudação padrão: política de privacidade, nome, loja pelo DDD, perfil e o menu principal com 6 opções. O cupom não aparece e a origem só fica no rastreador.</p></div>
+<div class="box2 sug"><span class="k">Fluxo proposto</span><ul><li>O bot reconhece o parceiro na primeira mensagem e registra a origem.</li><li>Reaproveita nome, loja pelo DDD, menu de produtos e transbordo; a política de privacidade passa a ser informada sem botão.</li><li>Só são novos: o cadastro dos parceiros, a mensagem do cupom e o caminho “só quero o cupom”.</li><li>O cupom já tem campo no ticket e no e-mail do coordenador.</li></ul></div>
+</div>
+</div>
+
+</div></section>
+<section id="simulacao"><div class="wrap">
+<h2>Simulação da conversa</h2>
+<p class="lede">Escolha como o cliente chega, o horário e o interesse. A conversa roda no WhatsApp ao lado, etapa por etapa, indicando o que já existe no fluxo atual, o que recebe ajuste e o que é novo.</p>
+<div class="ctl">
+<div class="g"><span>Como a pessoa chega</span><div class="seg" id="fEnt"><button aria-pressed="true" data-v="qr">QR code ou link</button><button aria-pressed="false" data-v="ativa">Mensagem ativa</button></div></div>
+<div class="g"><span>Quando a pessoa chama</span><div class="seg" id="fHor"><button aria-pressed="true" data-v="dia">Horário comercial</button><button aria-pressed="false" data-v="noite">Noite, fim de semana ou feriado</button></div></div>
+<div class="g"><span>O que ela quer</span><div class="seg" id="fInt"><button aria-pressed="true" data-v="ar">Ar-condicionado</button><button aria-pressed="false" data-v="outro">Outro produto</button><button aria-pressed="false" data-v="cupom">Só o cupom</button></div></div>
+</div>
+<div class="leg"><span class="bd ok">já existe</span> bloco atual, sem mudança <span class="bd aj">ajuste proposto</span> bloco atual com melhoria sugerida <span class="bd nv">novo</span> bloco a criar · clique numa etapa para ver a conversa até ali <button class="techbtn" type="button" aria-pressed="false">Ver detalhe técnico</button></div>
+<div class="fsim">
+<div class="path" id="fPath"></div>
+<div class="ph-col">
+<div class="wplay"><button class="pri" id="wPlay">⏸ Pausar</button><button id="wNext">Próxima etapa ›</button><button id="wAll">Ver conversa inteira</button><button id="wReset">↺ Recomeçar</button></div>
+<div class="wph" role="region" aria-label="Simulação da conversa no WhatsApp para o caminho escolhido">
+<div class="wa-hd"><div class="wa-av">M</div><div><b>Lojas Midea Carrier</b><small id="wSub">online</small></div></div>
+<div class="wa-stage" aria-live="polite"><span id="wStg">Etapa 1</span><span class="bd ok" id="wBd">já existe</span></div>
+<div class="wa-body" id="wBody"></div>
+<div class="wa-ft"><span>Mensagem</span><i>➤</i></div>
+</div>
+<p class="note" style="margin:0;font-size:13px">Mensagens dos blocos atuais conforme o fluxo em produção; as marcadas como “texto sugerido” são propostas para validação. Parceiro, cupom, loja e nomes são exemplos.</p>
+</div>
+</div>
+<p class="note" style="margin-top:14px">Horário de atendimento hoje no fluxo de transbordo: segunda a sexta, das 8h às 18h, com checagem de feriado. Fora dele o bot oferece “Deixar recado”, “Menu principal” ou “Finalizar”, e o recado vai por e-mail para a equipe.</p>
+</div></section>
+<section id="teste-ao-vivo"><div class="wrap">
+<h2>Teste ao vivo</h2>
+<p class="lede">Depois de percorrer o fluxo proposto, um primeiro contato real: o QR code abaixo abre uma conversa no número de teste da Blip com a mensagem do parceiro.</p>
+<div class="live" id="teste" style="margin-top:20px">
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASgAAAEoCAAAAADObDPFAAADS0lEQVR42u3dbYokMQgAUF32/ld2T9BUEk31zPL8O81QPBQkHyYrxEr8QQAKFChQoEAJUKBAgQIFCpQABQoUKFCgBChQoECBAgVKgAIFCtRvi79PP8jDf1yH/6cefv/p7zX8vTJK6YECBQoUKNHto1b7jE/9Um72P7nZj9Xw98oopQcKFChQAtR0HxWL60Tx0CfVYp9Vh+tV3e+VUUoPFChQoASoW33Uad+1u26Um/t/JaOUHihQoAQoUP9ZHxWb+3xPfVK+3D/JKFCgQIECBUpM9VF1+PtcXKd66pPq8vfKKFCgQIECJUBN91Gn9+BycX2pNtejVs9dySilBwoUKAEK1KXIemkfb7U/ipfXmWQUKFCgQIESoOKl9ajaPAcezXlOu/f8dudMlYxSeqBAgQIlQMXd9ag8vG9Xm/f3srkeNTV/SkYpPVCgQIECJeLl+3pP55ee+qq61A917/fJKFCgQIECBUrc7qOquR61Oud8qk9K78IoPVCgQIESoOLOvt6tc0d5+K5ed9/Rvp7SAwUKFCgB6rfc1+v2T7t9Wm7eC9RHKT1QoECBEqDiS/f16nBdqJrvw+TL+4wySumBAgUKFChx653i7lyB3fmcp33V07l3GaX0QIECBUqAmuqjMnrnknbna+bhPINovtsno5QeKFCgQAlQcfmceRzOJ++eI59aJ5NRSg8UKFCgBKj48jvFn+YR5OG60Omc8mru9zkfpfRAgQIFSoB6e37U7nnz3f3B3Oy7puadyyilBwoUKFAC1O1z5lN9Sh2+J5PD86SsRyk9UKBAgRKgftr8qKl5TtmcJxXROz8lo5QeKFCgQIESMXxf76kvqeF5nav3+mronp6MAgUKFChQoER3X68O+59snu+uoXt53bnmMkrpgQIFChQocWsOZ11612W1D9rtr3bnW8koUKBAgQIFSkzd17t9TiqG3+Hrzq2SUaBAgQIFCpR4u4+q4ffwojmf6tP8K/t6Sg8UKFCgBKi35nBGcx0qNtepuufWT9fBZJTSAwUKFChQ4ta7MHFpDubqfM8anm8go5QeKFCgQAlQP2V+lIwCJUCBAgUKFChQAhQoUKBAgRKgQIECBQoUKAEKFChQoEAJUKBAfSn+AeKavmml5LHAAAAAAElFTkSuQmCC" alt="QR code do teste: abre o WhatsApp com a mensagem pronta">
+<div>
+<p class="k">Número de teste · rastreador ativo</p>
+<h3 style="font-size:clamp(20px,2.4vw,26px);margin:4px 0 8px">Aponte a câmera e resgate o cupom</h3>
+<ol><li>Aponte a câmera do celular para o QR code (ou toque no botão, se estiver no celular).</li><li>O WhatsApp abre com a mensagem pronta <span class="msg">Olá, quero resgatar o meu cupom!</span></li><li>Ao enviar, a conversa chega à Blip identificada pelo rastreador de origem.</li></ol>
+<a class="go" href="http://leva.la/URSSP1" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+<small>Número de teste da Blip (Take BLiP CSM), com o rastreamento de conversas ativo. Link: leva.la/URSSP1</small>
+</div></div>
+</div></section>
+<script>
+{
+const P={
+ le:{t:'Leitura da primeira mensagem',s:'aj',m:['Olá, quero resgatar o meu cupom!'],d:'Hoje o bot já reconhece anúncios, vendedores, produtos e site pela primeira mensagem.',sg:'Reconhecer também a mensagem de parceiro e registrar o parceiro, o canal e o cupom logo no início da conversa.',b:'saudacao · Início',tn:'Nova checagem “parceiro” na aba Parceiros (mensagem, parceiro, canal, cupom, desconto, validade, fila, link), com texto normalizado; tags parceiro-localiza e canal-qr.'},
+ leA:{t:'Mensagem ativa com o benefício',s:'aj',m:['Quero meu cupom'],d:'Hoje a Midea já envia mensagens ativas com modelos aprovados pela Meta.',sg:'Novo modelo com o benefício e o botão “Quero meu cupom”. A resposta segue a mesma jornada dos outros canais.',b:'mensagensAtivas + saudacao · Início',tn:'Resposta do botão reconhecida pela mesma regra de parceiro; tag canal-ativo.'},
+ pol:{t:'Boas-vindas e política de privacidade',s:'aj',d:'Hoje: apresentação do assistente e pedido de aceite da política com os botões “Sim” e “Não”.',sg:'Informar a política sem botão: ao seguir a conversa, o cliente concorda com os termos. Remove uma etapa da jornada. Validar o texto com o jurídico da Midea.',b:'saudacao · S.0.0.0 e S.0.0.1'},
+ nome:{t:'Nome',s:'ok',d:'Solicita e valida o nome, como hoje.',b:'saudacao · S.0.0.2 e API - VALIDA NOME'},
+ loja:{t:'Loja mais próxima',s:'ok',d:'Sugere a loja mais próxima pelo DDD; o cliente confirma ou escolhe outra, como hoje.',b:'saudacao · API - DDD LOJA, S.0.0.3 / S.0.0.4, S.0.1.2.A'},
+ cup:{t:'Benefício e cupom',s:'nv',m:['10% em ar-condicionado para colaboradores Localiza · cupom LOCALIZA10'],d:'Apresenta a regra do benefício e o cupom e pergunta o interesse: Ar-condicionado, Outros produtos ou Só quero o cupom.',b:'novo bloco no lugar de S.0.0.5 (perfil) e S.0.0.7 (menu principal)',tn:'Redireciona ao serviço produtos já no ponto certo, como os icebreakers.'},
+ ar:{t:'Categoria e e-mail',s:'ok',d:'Lista de categorias de ar-condicionado e coleta do e-mail, como hoje.',b:'produtos · P.0.0.1, P.0.0.2, P.0.0.3, P.0.0.4'},
+ outro:{t:'Linha de produto e e-mail',s:'ok',d:'Menu de produtos atual, com o cupom já registrado na conversa.',b:'produtos · P.0.0.0, P.0.1.x, e-mail'},
+ so:{t:'Só quero o cupom',s:'nv',m:['Cupom LOCALIZA10 + link da loja on-line'],d:'Envia o código e o link da loja on-line e encerra. O resgate fica registrado para medição.',b:'nova mensagem + saudacao · F.1.0.0',tn:'TrackEvent “cupom resgatado sem vendedor”.'},
+ hor:{t:'Feriado e horário',s:'ok',d:'Segunda a sexta, das 8h às 18h, com checagem de feriado.',b:'transbordo · [LO] Verifica feriado e [LO] Verifica horario'},
+ fila:{t:'Fila da loja e vendedor',s:'aj',d:'Hoje: o atendimento vai para a fila da loja escolhida, com nome e produto.',sg:'Levar também o parceiro, o canal e o cupom para o vendedor, e registrar as vendas feitas com cupom.',b:'transbordo · T.0.0.0, T.0.0.8 → Atendimento humano',tn:'Tags parceiro-<nome> e canal-<canal> no ticket; tag venda-cupom no fechamento.'},
+ vend:{t:'Atendimento do vendedor',s:'ok',d:'O vendedor aplica o cupom e registra a venda com cupom. O e-mail ao coordenador já inclui o cupom.',b:'Blip Desk'},
+ fora:{t:'Fora do horário',s:'aj',d:'Hoje: informa o horário e oferece “Deixar recado”, “Menu principal” ou “Finalizar conversa”.',sg:'Reforçar que o cupom está garantido e oferecer “Comprar agora pelo site” e “Quero que um vendedor me chame”.',night:1,b:'transbordo · T.0.1.1'},
+ rec:{t:'Recado para a loja',s:'aj',d:'Hoje: o recado é enviado por e-mail para a equipe.',sg:'Incluir parceiro, cupom e produto no e-mail do recado.',night:1,b:'transbordo · T.0.1.2, T.0.1.3 e API - EMAIL - Recado Fora Hora'},
+ cb:{t:'Contato no próximo dia útil',s:'nv',d:'Até 24h após a última mensagem do cliente, o vendedor responde livremente. Depois desse prazo (por exemplo, de sexta à noite para segunda), o contato é feito com um modelo de mensagem aprovado.',night:1,b:'Blip Desk + modelo de mensagem (utilidade)'}
+};
+const CUP='LOCALIZA10',LOJA='Loja Midea Carrier Contagem';
+const EMAIL=[
+ {b:'Entendido! 😁 Você poderia me informar o seu melhor e-mail? 📧',o:['Não tenho e-mail']},
+ {u:'ana.souza@email.com'},
+ {b:'Registrado! 👨‍💻\nAgora estou verificando algumas informações, aguarde um momento, por favor.'},
+ {b:'💡 *Dica:* quando você entrar em atendimento, você pode digitar *“sair”* ou *“encerrar”* para finalizar o seu atendimento.'}];
+const C={
+ le:[{u:'Olá, quero resgatar o meu cupom!'},{s:'Parceiro reconhecido: Localiza · cupom '+CUP+' · origem: QR code',k:'aj'}],
+ leA:[{b:'Olá, Ana! A Midea Carrier preparou um benefício para colaboradores Localiza: 10% de desconto em ar-condicionado. 🧊',o:['Quero meu cupom'],tpl:1,sug:1},{u:'Quero meu cupom'},{s:'Resposta reconhecida: Localiza · cupom '+CUP+' · origem: mensagem ativa',k:'aj'}],
+ pol:[{b:'Oi! Eu sou o assistente virtual das Lojas Midea Carrier. 🤖\nPor aqui você pode:\n❇ Consultar peças de reposição;\n❇ Conhecer e comprar os produtos Midea Carrier;\n❇ Conseguir informações sobre parcerias;\n❇ Falar com a nossa equipe de atendimento.'},{b:'Ao continuar esta conversa, você concorda com a nossa Política de Privacidade: midea.com/br/privacy-policy 🔒',sug:1}],
+ nome:[{b:'Antes de continuarmos me conte, como você gostaria de ser chamado? 💭\nDigite o seu nome, somente texto.'},{u:'Ana'}],
+ loja:[{b:'Verifiquei que de acordo com o seu DDD a loja mais próxima é a '+LOJA+' 🏪.\nGostaria que essa loja realizasse o seu atendimento?',o:['Sim','Não']},{u:'Sim'}],
+ cup:[{b:'Ana, como colaboradora Localiza você tem 10% de desconto em ar-condicionado! 🎉\nSeu cupom: *'+CUP+'*\nO que você está procurando?',o:['Ar-condicionado','Outros produtos','Só quero o cupom'],sug:1}],
+ ar:[{u:'Ar-condicionado'},{b:'Entendido! 😉 Agora conheça as categorias de Ar-condicionado. 🧊\n💭 Acesse o menu a seguir e escolha a que mais combina com você.',l:'Ver categorias'},{u:'Split Inverter'},...EMAIL],
+ outro:[{u:'Outros produtos'},{b:'Em qual produto Midea Carrier você tem interesse?',o:['Eletrodomésticos','Eletroportáteis']},{u:'Eletrodomésticos'},{b:'Qual linha de eletrodomésticos você procura?',o:['Cozinha','Lavanderia','Menu principal']},{u:'Lavanderia'},...EMAIL],
+ so:[{u:'Só quero o cupom'},{b:'Pronto, Ana! 🎟️ Seu cupom é *'+CUP+'*.\nUse na finalização da compra pelo site: [link da loja]\nVálido até [data], para ar-condicionado.',sug:1},{b:'A Loja Midea Carrier agradece o seu contato! 😉 Caso queira conversar comigo novamente, digite “oi”.'},{s:'Resgate registrado para medição',k:'nv'}],
+ hor:{dia:[{s:'Feriado? Não · Horário: seg a sex, 8h às 18h ✓',k:'ok'},{b:'Certo! Agora estou checando algumas informações... 😉'}],
+      noite:[{s:'Sexta, 21h40 · fora do horário de atendimento',k:'ok'}]},
+ fila:[{s:'Atendimento na fila da '+LOJA+', com parceiro e cupom',k:'aj'},{b:'Já deixei tudo pronto por aqui! 😁 A pessoa responsável pelo seu atendimento é o (a) Carlos. Em instantes ele(a) falará com você.'}],
+ vend:[{g:'Olá, Ana! Aqui é o Carlos, da '+LOJA+'. Vi que você tem o cupom '+CUP+'. Para qual ambiente seria o ar-condicionado?'},{u:'Para o quarto, cerca de 12 m²'},{s:'Venda registrada como venda com cupom',k:'aj'}],
+ fora:[{b:'Ana, nosso time atende de segunda a sexta, das 8h às 18h. Seu cupom *'+CUP+'* já está garantido! 🎟️\nComo prefere seguir?',o:['Comprar agora pelo site','Quero que um vendedor me chame','Finalizar conversa ✅'],sug:1},{u:'Quero que um vendedor me chame'}],
+ rec:[{b:'Entendido, pode digitar livremente o seu recado. ✍'},{u:'Quero um split de 12 mil BTUs para o quarto'},{b:'Certo Ana! Registrei sua mensagem e enviei para a nossa equipe. 📧'},{s:'E-mail para a loja com parceiro, cupom, produto e recado',k:'aj'}],
+ cb:[{s:'Segunda, 9h10 · mais de 24h depois: modelo de mensagem',k:'nv'},{g:'Olá, Ana! Sou o Carlos, da '+LOJA+'. Recebi seu pedido do split com o cupom '+CUP+'. Podemos conversar agora?',o:['Sim, vamos!'],tpl:1,sug:1},{u:'Sim, vamos!'}]
+};
+const R={dia:{ar:['le','pol','nome','loja','cup','ar','hor','fila','vend'],outro:['le','pol','nome','loja','cup','outro','hor','fila','vend'],cupom:['le','pol','nome','loja','cup','so']},
+ noite:{ar:['le','pol','nome','loja','cup','ar','hor','fora','rec','cb'],outro:['le','pol','nome','loja','cup','outro','hor','fora','rec','cb'],cupom:['le','pol','nome','loja','cup','so']}};
+const L={ok:'já existe',aj:'ajuste proposto',nv:'novo'};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let h='dia',it='ar',en='qr',route=[],tl=[],pos=0,timer=null,playing=true;
+const el=document.getElementById('fPath'),wb=document.getElementById('wBody'),wStg=document.getElementById('wStg'),wBd=document.getElementById('wBd'),wSub=document.getElementById('wSub'),bP=document.getElementById('wPlay');
+const esc=x=>x.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/\*([^*]+)\*/g,'<b>$1</b>');
+function key(k){return k==='le'&&en==='ativa'?'leA':k}
+function conv(k){const c=C[k];return Array.isArray(c)?c:c[h]}
+function build(){route=R[h][it].map(key);tl=[];route.forEach((k,i)=>{conv(k).forEach(x=>tl.push({...x,i}))});}
+function draw(){const cur=pos?tl[pos-1].i:0;el.innerHTML=route.map((k,i)=>{const s=P[k];const st=i===cur?'on':i>cur?'fut':'';return `<div class="stp ${s.night?'night':''} ${st}" data-i="${i}"><div class="n">${i+1}</div><div class="c"><div class="h"><b>${s.t}</b><span class="bd ${s.s}">${L[s.s]}</span></div>${s.m?`<div class="say">${s.m.map(x=>`<i>${x}</i>`).join('')}</div>`:''}<p class="note" style="margin:0">${s.d}</p>${s.sg?`<p class="sg"><b>Sugestão:</b> ${s.sg}</p>`:''}<span class="blk tech">Blocos: ${s.b}${s.tn?' · '+s.tn:''}</span></div></div>`}).join('')}
+function wmsg(x){if(x.s)return `<div class="wsys ${x.k||''}">${esc(x.s)}</div>`;
+ const who=x.u?'me':x.g?'in ag':'in';const t=x.u||x.g||x.b;
+ let o='';if(x.o)o=`<div class="wbt">${x.o.map(b=>`<span>${esc(b)}</span>`).join('')}</div>`;if(x.l)o=`<div class="wbt"><span class="wls">☰ ${esc(x.l)}</span></div>`;
+ return `<div class="wm ${who}"><div class="wbb">${x.g?'<span class="wwho">Carlos · vendedor</span>':''}${esc(t)}${x.tpl?'<span class="wtpl">Modelo de mensagem</span>':''}${x.sug?'<span class="wsug">texto sugerido</span>':''}<span class="wtm">${x.u?'✓✓':''}</span></div>${o}</div>`}
+function stage(){const i=pos?tl[pos-1].i:0,k=route[i],s=P[k];wStg.textContent=`Etapa ${i+1}/${route.length} · ${s.t}`;wBd.className='bd '+s.s;wBd.textContent=L[s.s];wSub.textContent=pos>=tl.length?'conversa completa':'online'}
+function paint(typing){let html='';let last=-1;for(let n=0;n<pos;n++){const x=tl[n];if(x.i!==last){last=x.i;html+=`<div class="wsys wst">${x.i+1} · ${esc(P[route[x.i]].t)} · ${L[P[route[x.i]].s]}</div>`}html+=wmsg(x)}if(typing)html+='<div class="wtyp"><i></i><i></i><i></i></div>';wb.innerHTML=html;wb.scrollTop=wb.scrollHeight;stage();draw()}
+function stop(){clearTimeout(timer);timer=null}
+function tick(){stop();if(pos>=tl.length){setPlay(false);return}const nx=tl[pos];const bot=nx.b||nx.g;
+ if(bot&&!RM){paint(true);timer=setTimeout(()=>{pos++;paint();timer=setTimeout(tick,1100)},650)}else{pos++;paint();timer=setTimeout(tick,nx.u?900:1100)}}
+function setPlay(v){playing=v;bP.textContent=v?'⏸ Pausar':'▶ Reproduzir';if(v){if(pos>=tl.length)pos=0;tick()}else stop()}
+function restart(){stop();build();pos=0;paint();if(playing)timer=setTimeout(tick,400)}
+function jumpTo(i){stop();let n=0;while(n<tl.length&&tl[n].i<=i)n++;pos=n;setPlay(false);paint()}
+bP.onclick=()=>setPlay(!playing);
+document.getElementById('wNext').onclick=()=>{const cur=pos?tl[pos-1].i:-1;jumpTo(Math.min(cur+1,route.length-1))};
+document.getElementById('wAll').onclick=()=>{stop();pos=tl.length;setPlay(false);paint()};
+document.getElementById('wReset').onclick=()=>{playing=true;bP.textContent='⏸ Pausar';restart()};
+el.addEventListener('click',e=>{const s=e.target.closest('.stp');if(s)jumpTo(+s.dataset.i)});
+function seg(id,set){const g=document.getElementById(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...g.children].forEach(x=>x.setAttribute('aria-pressed',x===b));set(b.dataset.v);playing=!RM;bP.textContent=playing?'⏸ Pausar':'▶ Reproduzir';restart()})}
+seg('fEnt',v=>en=v);seg('fHor',v=>h=v);seg('fInt',v=>it=v);
+if(RM){playing=false;bP.textContent='▶ Reproduzir';build();pos=tl.length;paint()}else{build();pos=0;paint();
+ const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();if(playing)tick()}});io.observe(wb)}
+}
+</script>
+
+<style>
+.cmp{width:100%;border-collapse:collapse;margin-top:24px;font-size:15px}
+.cmp th{text-align:left;font-size:13px;color:var(--soft);border-bottom:2px solid var(--ink);padding:10px 12px 10px 0}
+.cmp td{border-bottom:1px solid var(--line);padding:12px 12px 12px 0;vertical-align:top}
+.cmp td:first-child{font-weight:700}
+.lvl{display:inline-block;height:8px;border-radius:4px;background:var(--cob2);vertical-align:middle;margin-right:8px}
+</style>
+<section id="canais"><div class="wrap">
+<h2>Os canais lado a lado</h2>
+<p class="lede">Os canais podem ser combinados. Para o piloto, recomendamos começar por um canal de entrada espontânea (QR code ou comunicado) e testar a mensagem ativa apenas com bases que tenham opt-in.</p>
+<table class="cmp stack">
+<thead><tr><th>Canal</th><th>Como chega ao colaborador</th><th>Esforço</th><th>Custo de envio</th><th>Depende de</th></tr></thead>
+<tbody id="cmpb"></tbody>
+</table>
+<p class="note" style="margin-top:10px">Conversa iniciada pelo cliente não usa modelo de mensagem. A mensagem ativa usa um modelo de marketing aprovado pela Meta, cobrado por mensagem conforme o contrato atual.</p>
+</div></section>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:24px}
+.q{border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.q h3{color:var(--cob2)}
+.fun{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.fun li{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:4px;background:var(--tint2);position:relative}
+.fun .k{font-size:12.5px;font-weight:700;color:var(--soft)}.fun b{font-family:'Space Grotesk',Arial,sans-serif;font-size:26px;color:var(--cob2)}.fun small{font-size:13px;color:var(--soft)}
+.fun li.goal{background:var(--tint);border-color:var(--cob)}
+.q label{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
+.q input{width:20px;height:20px;margin-top:2px;accent-color:var(--cob);flex:none}
+.q small{color:var(--soft);display:block;font-size:13px}
+</style>
+<section id="metricas"><div class="wrap">
+<h2>Potencial e medição do piloto</h2>
+<p class="lede">Ainda não há uma estimativa de adesão. A proposta é acompanhar as primeiras semanas e, a partir dos dados reais, definir a meta do piloto com a Midea.</p>
+<ol class="fun">
+<li><span class="k">Público</span><b>~80 mil</b><small>colaboradores Localiza (número a validar)</small></li>
+<li><span class="k">Iniciam conversa</span><b>% a medir</b><small>por canal de divulgação</small></li>
+<li><span class="k">Falam com vendedor ou resgatam</span><b>% a medir</b><small>atendimento × só cupom</small></li>
+<li><span class="k">Compram</span><b>% a medir</b><small>vendas registradas com cupom</small></li>
+<li class="goal"><span class="k">Meta do piloto</span><b>a definir</b><small>após as primeiras semanas de leitura</small></li>
+</ol>
+<h3 style="margin-top:36px">Indicadores acompanhados</h3>
+<p class="note" style="margin-top:6px">Cada atendimento registra parceiro e canal de origem, para comparar o que trouxe mais conversa e mais venda.</p>
+<div class="kpis" id="kp"></div>
+<div class="tags tech"><code>parceiro-localiza</code><code>canal-qr</code><code>canal-landing</code><code>canal-comunicado</code><code>canal-ativo</code><code>venda-cupom</code></div>
+</div></section>
+<section id="escopo"><div class="wrap">
+<h2>Escopo para validar hoje</h2>
+<p class="lede">Itens para validação durante a reunião. Cada um se torna uma decisão do piloto.</p>
+<div class="cols" id="qs"></div>
+</div></section>
+
+<style>
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;margin-top:24px;border-top:4px solid var(--cob)}
+.ph{padding:18px 18px 18px 0;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.ph:last-child{border-right:0}.ph .when{font-weight:700;color:var(--cob2);font-size:14px}
+.ph ul{margin:0;padding-left:18px;font-size:15px;color:var(--soft)}
+.ph .who{font-size:13px;font-weight:600}
+</style>
+
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:24px}
+.kpi{background:var(--pale);border-radius:14px;padding:16px}
+.kpi b{font-family:'Space Grotesk',Arial,sans-serif;font-size:20px;display:block}.kpi p{font-size:14px;color:var(--soft)}
+.tags{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}.tags code{background:var(--pale);border-radius:6px;padding:4px 8px;font-size:14px}
+</style>
+
+
+<style>
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:24px}
+.tr{border-top:4px solid var(--c);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.tr b{font-family:'Space Grotesk',Arial,sans-serif;font-size:18px}.tr p{font-size:15px;color:var(--soft)}
+.tr .when{font-size:13px;font-weight:700;color:var(--ink)}
+</style>
+
+
+<style>
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:24px}
+.nx{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.nx .who{font-size:13px;font-weight:700;color:var(--cob2)}
+.tline{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.tline li{border:1px solid var(--line);border-top:4px solid var(--cob);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.tline li.go{background:var(--tint);border-color:var(--cob)}
+.tline .when{font-size:13px;font-weight:700;color:var(--cob2)}.tline b{font-size:16px}.tline p{font-size:14px;color:var(--soft)}.tline .who{font-size:12.5px;font-weight:600;margin-top:auto}
+.opt{margin-top:16px;background:#fff7ee;border-left:4px solid #e07a1f;border-radius:12px;padding:14px 16px;font-size:15px}
+footer{background:var(--tint2);color:var(--ink);border-top:1px solid var(--line);padding:22px 0;font-size:14px}
+</style>
+<section id="proximos"><div class="wrap">
+<h2>Próximos passos</h2>
+<p class="lede">Proposta inicial de cronograma, a confirmar com as validações da Midea e o dimensionamento técnico.</p>
+<ol class="tline">
+<li><span class="when">Hoje, 16/12 · manhã</span><b>Validação do escopo</b><p>Regras do cupom, canais do piloto e atendimento, nesta reunião.</p><span class="who">Midea e Blip</span></li>
+<li><span class="when">Hoje, 16/12 · tarde</span><b>Validação técnica com a Digital Bot</b><p>Conversa com o Rogério para dimensionar o esforço dos ajustes no fluxo atual.</p><span class="who">Blip e Digital Bot</span></li>
+<li><span class="when">Próximos dias</span><b>Confirmação da Midea</b><p>Viabilidade da ação com o parceiro, cadastro do cupom e o prazo desejado para o lançamento.</p><span class="who">Midea</span></li>
+<li><span class="when">Cerca de 1 semana</span><b>Construção e testes do fluxo</b><p>Ajustes no fluxo atual, bloco do cupom e testes, dentro das horas de sustentação já contratadas com a Digital Bot.</p><span class="who">Blip e Digital Bot</span></li>
+<li class="go"><span class="when">28/12 · proposta inicial</span><b>Fluxo no ar</b><p>A divulgação começa após a aprovação do material pela Localiza.</p><span class="who">Midea, parceiro e Blip</span></li>
+</ol>
+<div class="opt"><b>Possibilidade: aproveitar o Natal.</b> Se for prioridade para a Midea, a Blip avalia com a Digital Bot uma entrada antecipada. Depende das validações de hoje, da aprovação do parceiro e do esforço técnico; retornamos após a reunião técnica da tarde.</div>
+</div></section>
+<footer><div class="wrap">Blip × Midea · Demo de escopo, 16/12/2026. Conteúdo ilustrativo; textos e valores finais a validar com a Midea e o parceiro.</div></footer>
+<script>
+{
+const tbs=document.querySelectorAll('.techbtn');
+const setT=v=>{document.body.classList.toggle('showtech',v);tbs.forEach(b=>{b.setAttribute('aria-pressed',v);b.textContent=v?'Ocultar detalhe técnico':'Ver detalhe técnico'})};
+tbs.forEach(b=>b.addEventListener('click',()=>setT(!document.body.classList.contains('showtech'))));
+if(/[?&#]tecnico/.test(location.href))setT(true);
+}
+{
+const secs=[...document.querySelectorAll('section[id]')],links=[...document.querySelectorAll('.nav a')];
+if('IntersectionObserver' in window){
+ document.querySelectorAll('section .wrap>h2, section .wrap>.lede, .intro, .grid2, .flow, .explorer, .reuse, .rail, .fl-top, .ctl, .fsim, .live, table.cmp, .kpis, .cols, .tline, .opt').forEach(e=>e.classList.add('rv'));
+ const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('.rv').forEach(e=>ro.observe(e));
+ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const a=links.find(a=>a.classList.contains('on'));if(a){const n=a.parentElement;n.scrollTo({left:a.offsetLeft-n.offsetLeft-20,behavior:'smooth'})}}}),{rootMargin:'-45% 0px -50% 0px'});
+ secs.forEach(x=>so.observe(x));
+}
+}
+</script>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// QR ilustrativo
+const qr=()=>{const n=25,c=8;let r='',seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+const fin=(x,y)=>`<rect x="${x*c}" y="${y*c}" width="${7*c}" height="${7*c}" fill="#000"/><rect x="${(x+1)*c}" y="${(y+1)*c}" width="${5*c}" height="${5*c}" fill="#fff"/><rect x="${(x+2)*c}" y="${(y+2)*c}" width="${3*c}" height="${3*c}" fill="#000"/>`;
+for(let y=0;y<n;y++)for(let x=0;x<n;x++){const inF=(x<8&&y<8)||(x>n-9&&y<8)||(x<8&&y>n-9);if(!inF&&rnd()>.52)r+=`<rect x="${x*c}" y="${y*c}" width="${c}" height="${c}"/>`}
+return `<svg viewBox="0 0 ${n*c} ${n*c}" aria-label="QR code ilustrativo">${r}${fin(0,0)}${fin(n-7,0)}${fin(0,n-7)}</svg>`};
+
+const S=[
+{id:'qr',n:'QR code',entry:`<div class="poster"><p style="font-size:12px;opacity:.85">Benefício Localiza × Midea</p><h3>10% em ar-condicionado</h3><div class="qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASgAAAEoCAAAAADObDPFAAADS0lEQVR42u3dbYokMQgAUF32/ld2T9BUEk31zPL8O81QPBQkHyYrxEr8QQAKFChQoEAJUKBAgQIFCpQABQoUKFCgBChQoECBAgVKgAIFCtRvi79PP8jDf1yH/6cefv/p7zX8vTJK6YECBQoUKNHto1b7jE/9Um72P7nZj9Xw98oopQcKFChQAtR0HxWL60Tx0CfVYp9Vh+tV3e+VUUoPFChQoASoW33Uad+1u26Um/t/JaOUHihQoAQoUP9ZHxWb+3xPfVK+3D/JKFCgQIECBUpM9VF1+PtcXKd66pPq8vfKKFCgQIECJUBN91Gn9+BycX2pNtejVs9dySilBwoUKAEK1KXIemkfb7U/ipfXmWQUKFCgQIESoOKl9ajaPAcezXlOu/f8dudMlYxSeqBAgQIlQMXd9ag8vG9Xm/f3srkeNTV/SkYpPVCgQIECJeLl+3pP55ee+qq61A917/fJKFCgQIECBUrc7qOquR61Oud8qk9K78IoPVCgQIESoOLOvt6tc0d5+K5ed9/Rvp7SAwUKFCgB6rfc1+v2T7t9Wm7eC9RHKT1QoECBEqDiS/f16nBdqJrvw+TL+4wySumBAgUKFChx653i7lyB3fmcp33V07l3GaX0QIECBUqAmuqjMnrnknbna+bhPINovtsno5QeKFCgQAlQcfmceRzOJ++eI59aJ5NRSg8UKFCgBKj48jvFn+YR5OG60Omc8mru9zkfpfRAgQIFSoB6e37U7nnz3f3B3Oy7puadyyilBwoUKFAC1O1z5lN9Sh2+J5PD86SsRyk9UKBAgRKgftr8qKl5TtmcJxXROz8lo5QeKFCgQIESMXxf76kvqeF5nav3+mronp6MAgUKFChQoER3X68O+59snu+uoXt53bnmMkrpgQIFChQocWsOZ11612W1D9rtr3bnW8koUKBAgQIFSkzd17t9TiqG3+Hrzq2SUaBAgQIFCpR4u4+q4ffwojmf6tP8K/t6Sg8UKFCgBKi35nBGcx0qNtepuufWT9fBZJTSAwUKFChQ4ta7MHFpDubqfM8anm8go5QeKFCgQAlQP2V+lIwCJUCBAgUKFChQAhQoUKBAgRKgQIECBQoUKAEKFChQoEAJUKBAfSn+AeKavmml5LHAAAAAAElFTkSuQmCC" alt="QR code do teste" style="width:150px;height:150px;display:block;image-rendering:pixelated"></div><p style="font-size:13px">Aponte a câmera e fale no WhatsApp</p></div><p class="note">Este QR é real: abre o número de teste da Blip com a mensagem pronta. Na versão final, cada parceiro e material tem o seu, no número da Midea.</p>`,first:'Olá, quero resgatar o meu cupom!',t:'Leitura do QR code',d:'O QR code abre o WhatsApp da Midea com uma mensagem pronta. Cada parceiro e cada material tem a sua, e é assim que o bot sabe de onde veio a pessoa.',c:['QR gerado na Blip','Mensagem pronta por parceiro','Origem registrada: QR code']},
+{id:'landing',n:'Landing page',entry:`<div class="bar">beneficios.parceiro.com.br/midea</div><h3 style="font-size:22px">Midea para colaboradores Localiza</h3><p>10% de desconto em ar-condicionado nas lojas próprias Midea. Atendimento por especialistas e entrega em todo o Brasil.</p><p><b>Como funciona</b><br>1. Toque no botão abaixo<br>2. Fale com a Midea no WhatsApp<br>3. Receba seu cupom e atendimento</p><a class="cta" href="http://leva.la/URSSP1" target="_blank" rel="noopener">Falar no WhatsApp</a><p class="note">Página criada pelo parceiro ou pela Midea. Exemplo.</p>`,first:'Vim pela página de benefícios Localiza',t:'Clique no botão da página',d:'A página explica regras e produtos com mais detalhe. O botão usa um link de WhatsApp com mensagem pronta, igual ao QR code, só que para quem está no celular ou no computador.',c:['Link de WhatsApp com texto pronto','Página do parceiro ou da Midea','Origem registrada: landing page']},
+{id:'comunicado',n:'Comunicado do parceiro',entry:`<div class="bar">E-mail interno · RH Localiza</div><h3 style="font-size:20px">Novo benefício: 10% na Midea</h3><p>Pessoal, temos um novo benefício! Colaboradores têm 10% de desconto em ar-condicionado nas lojas próprias Midea.</p><p>Para usar, é só chamar a Midea no WhatsApp pelo botão abaixo.</p><a class="cta" href="http://leva.la/URSSP1" target="_blank" rel="noopener">Resgatar pelo WhatsApp</a><p class="note">O parceiro divulga para os próprios colaboradores, sem compartilhar a base. Exemplo.</p>`,first:'Oi! Vi o comunicado da Localiza sobre o desconto',t:'Divulgação feita pelo parceiro',d:'O próprio parceiro envia o comunicado (e-mail, intranet, grupo interno). A Midea não precisa receber a base de contatos, o que simplifica a parte de LGPD.',c:['Sem troca de base','Link com mensagem pronta','Origem registrada: comunicado']},
+{id:'ativo',n:'Mensagem ativa',entry:null,first:null,t:'Mensagem ativa para a base',d:'A Midea envia um template de marketing aprovado pela Meta para contatos com opt-in, por exemplo uma base que o parceiro autorizou. Tem o maior alcance, com custo por mensagem conforme o contrato atual, e depende do consentimento.',c:['Modelo de marketing','Base com opt-in','Envio em lotes','Origem registrada: mensagem ativa']}
+];
+const ativoSteps=[
+{m:[['i','<span class="tpl">Mensagem ativa · template</span>Olá, Ana! A Midea Carrier preparou um benefício para colaboradores Localiza: <b>10% de desconto em ar-condicionado</b>. 🧊'],['b',['Quero meu cupom','Agora não']]],t:S[3].t,d:S[3].d,c:S[3].c},
+{m:[['o','Quero meu cupom']],t:'Resposta abre a conversa',d:'Quando a pessoa toca no botão, a conversa é aberta e segue a mesma jornada dos outros canais. “Agora não” encerra e respeita a escolha.',c:['Botões do modelo','Opt-out respeitado']}
+];
+const steps=s=>s.id==='ativo'?ativoSteps:[{entry:s.entry,t:s.t,d:s.d,c:s.c},{m:[['o',s.first]],t:'Mensagem pronta chega à Midea',d:'O texto pronto identifica o parceiro e o canal. O bot aplica as tags logo na primeira mensagem.',c:['Parceiro identificado','Canal de origem registrado']}];
+let cur=0,i=0;
+const tabs=document.getElementById('tabs'),scr=document.getElementById('screen'),dots=document.getElementById('dots');
+tabs.innerHTML=S.map((s,k)=>`<button role="tab" id="t-${s.id}" aria-selected="${k===0}">${esc(s.n)}</button>`).join('');
+const top=`<div class="wtop"><div class="ava">M</div><div>Lojas Midea Carrier<small>Conta comercial oficial</small></div></div>`;
+const msg=([k,v])=>k==='b'?`<div class="btns">${v.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:k==='v'?`<div class="m v"><span class="who">Vendedor</span>${v}</div>`:`<div class="m ${k==='o'?'o':k==='s'?'s':''}">${v}</div>`;
+function draw(){
+const st=steps(S[cur]);const s=st[i];
+if(s.entry){scr.innerHTML=`<div class="entry">${s.entry}</div>`}
+else{let h='';for(let j=0;j<=i;j++){if(st[j].m)h+=st[j].m.map(msg).join('')}
+scr.innerHTML=top+`<div class="chat" id="chat">${h}</div>`;const ch=document.getElementById('chat');ch.scrollTop=ch.scrollHeight}
+document.getElementById('bk').textContent=`${S[cur].n} · passo ${i+1} de ${st.length}`;
+document.getElementById('bt').textContent=s.t;document.getElementById('bd').textContent=s.d;
+document.getElementById('bc').innerHTML=s.c.map(x=>`<span>${esc(x)}</span>`).join('');
+dots.innerHTML=st.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('');
+document.getElementById('prev').disabled=i===0;document.getElementById('next').textContent=i===st.length-1?'Ver outro canal':'Próximo';
+[...tabs.children].forEach((b,k)=>b.setAttribute('aria-selected',k===cur));
+}
+const next=()=>{const n=steps(S[cur]).length;if(i<n-1)i++;else{cur=(cur+1)%S.length;i=0}draw()};
+const prev=()=>{if(i>0){i--;draw()}};
+document.getElementById('next').addEventListener('click',next);
+document.getElementById('prev').addEventListener('click',prev);
+document.getElementById('reset').addEventListener('click',()=>{i=0;draw()});
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=[...tabs.children].indexOf(b);i=0;draw()});
+draw();
+
+const C=[
+['QR code','Cartaz, crachá, intranet ou e-mail do parceiro',1,'Sem custo de template','Parceiro expor o material'],
+['Landing page','Página de benefícios com botão de WhatsApp',2,'Sem custo de template','Alguém criar a página (parceiro ou Midea)'],
+['Comunicado do parceiro','E-mail, intranet ou grupo interno do parceiro',1,'Sem custo de template','Parceiro divulgar; sem troca de base'],
+['Mensagem ativa','Template enviado pela Midea à base',2,'Por mensagem, conforme contrato atual','Base com opt-in e template aprovado']];
+document.getElementById('cmpb').innerHTML=C.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="lvl" style="width:${r[2]*28}px"></span>${r[2]===1?'Baixo':'Médio'}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('');
+
+const Q=[
+['Parceiro e regra',[['Localiza como primeiro parceiro','Farmácias e outros entram na expansão'],['Desconto, categorias e validade','Ex.: 10% em ar-condicionado até [data]'],['Cumulativo com outras promoções?','']]],
+['Cupom',[['Código fixo por parceiro no piloto','Ex.: LOCALIZA10, aplicado pelo vendedor'],['Risco de o código circular fora do parceiro','Aceitável no piloto? Cupom único por pessoa fica para uma segunda fase'],['Onde o cupom vale','Loja, VTEX (consumidor final) ou GoDeep'],['Validar se é colaborador?','E-mail corporativo, matrícula ou sem validação no piloto']]],
+['Canais',[['Quais canais no piloto','QR code, landing page, comunicado, mensagem ativa'],['Quem cria o material','QR e textos pela Blip; arte e página pelo parceiro ou Midea'],['Base para mensagem ativa','Só com opt-in; envio em lotes']]],
+['Atendimento',[['Quais lojas e vendedores atendem','Loja mais próxima pelo DDD, na fila de vendas'],['Horário e mensagem fora do horário',''],['Quem só quer o cupom','Compra pelo site ou direcionar à loja? Avaliar o impacto na meta das lojas']]],
+['Medição e prazos',[['Público e meta do piloto','~80 mil colaboradores (a validar); meta após as primeiras semanas'],['Data de lançamento','Proposta inicial: 28/12, sujeita às validações'],['Ponto focal no parceiro','Ricardo conduz o acordo']]]
+];
+document.getElementById('qs').innerHTML=Q.map((g,k)=>`<div class="q"><h3>${g[0]}</h3>${g[1].map((x,j)=>`<label><input type="checkbox" id="q${k}-${j}"><span>${x[0]}${x[1]?`<small>${x[1]}</small>`:''}</span></label>`).join('')}</div>`).join('');
+try{const sv=JSON.parse(localStorage.getItem('cupons-escopo')||'{}');for(const id in sv){const el=document.getElementById(id);if(el)el.checked=sv[id]}}catch(e){}
+document.getElementById('qs').addEventListener('change',()=>{try{const o={};document.querySelectorAll('#qs input').forEach(x=>o[x.id]=x.checked);localStorage.setItem('cupons-escopo',JSON.stringify(o))}catch(e){}});
+
+
+const K=[['Entradas por canal','Quantas conversas cada QR, página, comunicado e envio abriu'],['Transbordo para vendedor','Quem pediu atendimento depois do cupom'],['Vendas com cupom','Atendimentos registrados como venda com cupom'],['Conversão','Vendas ÷ conversas, por parceiro e canal'],['Ticket médio','Valor das vendas com cupom']];
+document.getElementById('kp').innerHTML=K.map(k=>`<div class="kpi"><b>${k[0]}</b><p>${k[1]}</p></div>`).join('');
+
+
+}
+</script>
+</body>
+</html>
